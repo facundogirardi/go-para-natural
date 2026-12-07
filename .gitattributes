@@ -1,0 +1,4 @@
+# Los archivos de datos y los listados esperados se comparan byte a byte:
+# que git no les cambie los fines de línea en Windows.
+*.dat -text
+*.txt -text

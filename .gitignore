@@ -1,0 +1,15 @@
+﻿# Binarios y compilados
+*.exe
+*.test
+*.out
+/bin/
+
+# Bases de datos generadas al correr ejercicios
+*.db
+*.sqlite
+
+# Editor / SO
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
