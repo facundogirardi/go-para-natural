@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - run: go vet -tags solucion ./...
+      # Los ejercicios vienen sin resolver (sus tests fallan a propósito): la CI valida que
+      # cada test del curso pase con las soluciones de referencia (build tag "solucion").
+      - run: go test -race -tags solucion ./...
+      - run: go build ./...
