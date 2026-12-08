@@ -15,6 +15,11 @@ Tiene dos etapas:
 La forma de trabajar es siempre la misma: **leés la teoría, codificás, corrés los tests,
 corregís hasta que pasen.** Los tests son tu "corrida de prueba" automática.
 
+## Objetivo
+
+- Que alguien que programa en **Natural / ADABAS** pueda pasar a **Go** comparando cada tema con lo que ya conoce.
+- Más de 150 ejercicios con tests automáticos y exámenes con nota: el avance se mide corriendo `go test`.
+
 ---
 
 ## 1. Preparar el entorno
@@ -258,7 +263,27 @@ arranque en cero.
 > Nota: VS Code puede mostrar un aviso en `solucion.go` porque está excluido por el build tag.
 > Es normal.
 
+## Flujo de trabajo con Git
+
+- `main` es la rama estable: siempre compila y pasa los tests.
+- Cada cambio se hace en una rama corta que sale de `main`, con un prefijo según el tipo: `feat/`, `fix/`, `docs/` o `chore/`.
+- Los commits son chicos y describen qué cambia y por qué (por ejemplo, `fix: redondeo de importes negativos`).
+- Se abre un Pull Request contra `main`. GitHub Actions corre `gofmt`, `go vet` y los tests con las soluciones de referencia (`-tags solucion`). Se mergea solo con el CI en verde.
+
+```bash
+git switch main && git pull
+git switch -c feat/mi-cambio
+# cambios + tests; antes de subir, lo mismo que corre el CI:
+gofmt -l .
+go vet -tags solucion ./...
+go test -race -tags solucion ./...
+git add -A && git commit -m "feat: descripción del cambio"
+git push -u origin feat/mi-cambio
+gh pr create --fill
+```
+
 <!-- portfolio:start -->
+
 ---
 
 ### Más proyectos
